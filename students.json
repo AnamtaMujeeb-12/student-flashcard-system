@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1776266656845,
+    "name": "Anamta",
+    "course": "B.Tech",
+    "image": "uploads\\1776266656822-1776259321274-5f4c3019-a25a-4315-985e-71ed6a612349.jpg",
+    "city": "Bareilly"
+  },
+  {
+    "id": 1776266687718,
+    "name": "Sania",
+    "course": "MBA",
+    "image": "uploads\\1776266687702-img1.jpg",
+    "city": "Noida"
+  },
+  {
+    "id": 1776266730737,
+    "name": "Areeb",
+    "course": "M.s",
+    "image": "uploads\\1776266730736-img3.jpg",
+    "city": "U.S"
+  },
+  {
+    "id": 1776266773568,
+    "name": "Akash",
+    "course": "B.Tech",
+    "image": "uploads\\1776266773566-img2.avif",
+    "city": "Delhi"
+  }
+]

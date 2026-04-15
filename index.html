@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Flashcards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #eef2f7, #dbe6f6);
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #1f2d3d;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+        }
+
+        /* container fix */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* card */
+        .card {
+            width: 260px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            overflow: hidden;
+            /* important fix */
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 12px;
+
+            /* FIX */
+            background: transparent;
+            /* remove grey box */
+            padding: 0;
+            /* remove extra spacing */
+        }
+
+        /* text */
+        .name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 12px;
+            color: #2c3e50;
+        }
+
+        .course,.city {
+            font-size: 14px;
+            color: #7b8a97;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1a252f;
+        }
+
+        .img-box {
+            width: 100%;
+            height: 200px;
+            background: #f1f4f8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Flashcards</h1>
+
+    <div class="container" id="container"></div>
+
+    <script>
+        async function loadStudents() {
+            const res = await fetch("http://localhost:3000/students");
+            const data = await res.json();
+
+            const container = document.getElementById("container");
+            container.innerHTML = ""; // clear before reload
+
+            data.forEach(student => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+        <div class="img-box">
+             <img src="http://localhost:3000/${student.image}" />
+        </div>
+        <div class="name">${student.name}</div>
+        <div class="course">${student.course}</div>
+        <div class="city">${student.city}</div>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+        loadStudents();
+    </script>
+
+</body>
+</html>
