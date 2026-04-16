@@ -26,5 +26,12 @@
     "course": "B.Tech",
     "image": "uploads\\1776266773566-img2.avif",
     "city": "Delhi"
+  },
+  {
+    "id": 1776353000686,
+    "name": "Saundarya",
+    "course": "MBBS",
+    "image": "uploads\\1776353000568-young-beautiful-woman-looking-camera-trendy-girl-casual-summer-white-t-shirt-jeans-shorts-positive-female-shows-facial-emotions-funny-model-isolated-yellow.jpg",
+    "city": "Delhi"
   }
 ]
